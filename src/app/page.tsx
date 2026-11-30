@@ -3,7 +3,8 @@ import Link from "next/link";
 import { PostGrid } from "@/components/post-card";
 import { getCategories, loadPosts } from "@/lib/posts";
 
-export const dynamic = "force-dynamic";
+// Cached, and regenerated at most once a day. Saving a post in the admin refreshes it at once.
+export const revalidate = 86400;
 
 export default async function Home() {
   const [posts, categories] = await Promise.all([loadPosts(9), getCategories()]);

@@ -7,7 +7,14 @@ import { PostGrid } from "@/components/post-card";
 import { SITE, formatDate, readingTime } from "@/lib/format";
 import { getCategories, loadCategoryPosts, loadPost } from "@/lib/posts";
 
-export const dynamic = "force-dynamic";
+// Cached, and regenerated at most once a day. Saving a post in the admin refreshes it at once.
+export const revalidate = 86400;
+
+// Nothing is built ahead of time, so the build never needs the database: each page is
+// rendered on its first visit, then cached (see revalidate above).
+export function generateStaticParams() {
+  return [];
+}
 
 type Props = { params: Promise<{ slug: string }> };
 

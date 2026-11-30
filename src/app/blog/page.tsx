@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { PostGrid } from "@/components/post-card";
 import { loadPosts } from "@/lib/posts";
 
-export const dynamic = "force-dynamic";
+// Cached, and regenerated at most once a day. Saving a post in the admin refreshes it at once.
+export const revalidate = 86400;
 export const metadata: Metadata = {
   title: "All Camping Guides",
   description: "Every Campers Republic guide, from gear buying advice to checklists and RV tips.",
