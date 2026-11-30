@@ -6,6 +6,7 @@ import { Markdown } from "@/components/markdown";
 import { PostGrid } from "@/components/post-card";
 import { SITE, formatDate, readingTime } from "@/lib/format";
 import { getCategories, loadCategoryPosts, loadPost } from "@/lib/posts";
+import { tocOf } from "@/lib/seo/score";
 
 export const dynamic = "force-dynamic";
 
@@ -35,14 +36,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const p = r.post;
   return {
-    title: p.seoTitle || p.title,
+    title: { absolute: p.seoTitle || p.title },
     description: p.seoDescription || p.excerpt,
     alternates: { canonical: `/${slug}` },
     openGraph: {
       type: "article",
-      title: p.title,
-      description: p.excerpt,
-      images: p.coverImage ? [p.coverImage] : undefined,
+      title: p.seoTitle || p.title,
+      description: p.seoDescription || p.excerpt,
+      images: p.coverImage ? [{ url: p.coverImage, alt: p.coverAlt || p.title }] : undefined,
       publishedTime: p.publishedAt?.toISOString(),
       modifiedTime: p.updatedAt.toISOString(),
     },
@@ -68,14 +69,33 @@ export default async function SlugPage({ params }: Props) {
   }
 
   const p = r.post;
+
+  if (p.type === "page") {
+    return (
+      <article className="mx-auto max-w-3xl px-4 py-12">
+        <h1 className="font-serif text-4xl font-bold leading-tight text-forest-900">{p.title}</h1>
+        {p.coverImage && (
+          <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-2xl">
+            <Image src={p.coverImage} alt={p.coverAlt} fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
+          </div>
+        )}
+        <div className="mt-8">
+          <Markdown products={p.products}>{p.content}</Markdown>
+        </div>
+      </article>
+    );
+  }
+
+  const toc = tocOf(p.content);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: p.title,
-    description: p.excerpt,
+    description: p.seoDescription || p.excerpt,
     image: p.coverImage ? [new URL(p.coverImage, SITE.url).toString()] : undefined,
     datePublished: p.publishedAt?.toISOString(),
     dateModified: p.updatedAt.toISOString(),
+    keywords: p.tags.map((t) => t.name).join(", ") || undefined,
     publisher: { "@type": "Organization", name: SITE.name },
     mainEntityOfPage: new URL(`/${p.slug}`, SITE.url).toString(),
   };
@@ -100,11 +120,32 @@ export default async function SlugPage({ params }: Props) {
       </header>
       {p.coverImage && (
         <div className="relative mx-auto mt-8 aspect-[16/9] max-w-4xl overflow-hidden sm:rounded-2xl">
-          <Image src={p.coverImage} alt="" fill priority sizes="(min-width: 896px) 896px, 100vw" className="object-cover" />
+          <Image src={p.coverImage} alt={p.coverAlt} fill priority sizes="(min-width: 896px) 896px, 100vw" className="object-cover" />
         </div>
       )}
       <div className="mx-auto mt-10 max-w-3xl px-4">
-        <Markdown>{p.content}</Markdown>
+        {p.showToc && toc.length >= 3 && (
+          <nav aria-label="Table of contents" className="mb-10 rounded-xl border border-sand-200 bg-white p-5">
+            <p className="font-serif text-lg font-bold text-forest-900">In this guide</p>
+            <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-forest-700">
+              {toc.map((h) => (
+                <li key={h.id}>
+                  <a href={`#${h.id}`} className="hover:underline">{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <Markdown products={p.products}>{p.content}</Markdown>
+        {p.tags.length > 0 && (
+          <p className="mt-10 flex flex-wrap gap-2 text-sm">
+            {p.tags.map((t) => (
+              <Link key={t.slug} href={`/tag/${t.slug}`} className="rounded-full bg-forest-100 px-3 py-1 text-forest-800 hover:bg-forest-50">
+                #{t.name}
+              </Link>
+            ))}
+          </p>
+        )}
         <p className="mt-12 rounded-xl bg-sand-100 p-4 text-sm text-neutral-600">
           Campers Republic may earn a commission when you buy through links on this site, at no extra cost to you.{" "}
           <Link href="/disclosure" className="underline">Learn more</Link>.
