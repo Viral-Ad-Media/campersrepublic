@@ -3,7 +3,15 @@ import { notFound } from "next/navigation";
 import { PostGrid } from "@/components/post-card";
 import { loadTag } from "@/lib/posts";
 
-export const dynamic = "force-dynamic";
+// Cached, and regenerated at most once a day. Saving a post in the admin refreshes it at once.
+export const revalidate = 86400;
+
+// Nothing is built ahead of time, so the build never needs the database: each page is
+// rendered on its first visit, then cached (see revalidate above).
+export function generateStaticParams() {
+  return [];
+}
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

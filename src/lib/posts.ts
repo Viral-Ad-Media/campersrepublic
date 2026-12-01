@@ -46,7 +46,7 @@ const revive = <T extends { publishedAt: Date | null; updatedAt: Date }>(
 const cached = <A extends unknown[], R>(
   fn: (...a: A) => Promise<R>,
   key: string,
-) => unstable_cache(fn, [key], { tags: [POSTS_TAG], revalidate: 3600 });
+) => unstable_cache(fn, [key], { tags: [POSTS_TAG], revalidate: 86400 });
 
 export const getPublishedPosts = cached(
   async (limit?: number): Promise<PostSummary[]> => {
