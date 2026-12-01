@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
@@ -19,7 +20,7 @@ export default function LoginPage() {
     const password = String(f.get("password"));
     const res =
       mode === "in"
-        ? await authClient.signIn.email({ email, password })
+        ? await authClient.signIn.email({ email, password, rememberMe: f.get("remember") === "on" })
         : await authClient.signUp.email({ email, password, name: String(f.get("name") || email) });
     setPending(false);
     if (res.error) return setError(res.error.message ?? "Something went wrong");
@@ -27,23 +28,27 @@ export default function LoginPage() {
     router.refresh();
   }
 
-  const input = "mt-1 w-full rounded-lg border border-sand-200 bg-white px-3 py-2 focus:outline-2 focus:outline-forest-600";
-
   return (
-    <div className="mx-auto max-w-sm px-4 py-20">
-      <h1 className="font-serif text-3xl font-bold text-forest-900">{mode === "in" ? "Sign in" : "Create admin account"}</h1>
-      <form onSubmit={onSubmit} className="mt-6 space-y-4">
+    <div className="wp-admin flex min-h-screen flex-col items-center px-4 pt-[8vh]">
+      <Link href="/" className="flex flex-col items-center gap-2 !text-[#3c434a]" aria-label="Campers Republic home">
+        <svg aria-hidden viewBox="0 0 32 32" className="h-20 w-20">
+          <path d="M16 4 3 27h26L16 4Z" fill="#2f5638" />
+          <path d="M16 13 10 27h12l-6-14Z" fill="#d9772b" />
+        </svg>
+      </Link>
+      <h1 className="sr-only">{mode === "in" ? "Log in" : "Create the admin account"}</h1>
+      <form onSubmit={onSubmit} className="mt-6 w-full max-w-[320px] space-y-4 border border-wp-border bg-white px-6 py-6 shadow-[0_1px_3px_rgba(0,0,0,.04)]">
         {mode === "up" && (
-          <label className="block text-sm font-medium">
+          <label className="block text-[14px]">
             Name
-            <input name="name" className={input} />
+            <input name="name" type="text" className="mt-1 w-full !min-h-10 !text-[20px]" />
           </label>
         )}
-        <label className="block text-sm font-medium">
-          Email
-          <input name="email" type="email" required autoComplete="email" className={input} />
+        <label className="block text-[14px]">
+          {mode === "in" ? "Username or Email Address" : "Email Address"}
+          <input name="email" type="email" required autoComplete="email" className="mt-1 w-full !min-h-10 !text-[20px]" />
         </label>
-        <label className="block text-sm font-medium">
+        <label className="block text-[14px]">
           Password
           <input
             name="password"
@@ -51,23 +56,25 @@ export default function LoginPage() {
             required
             minLength={10}
             autoComplete={mode === "in" ? "current-password" : "new-password"}
-            className={input}
+            className="mt-1 w-full !min-h-10 !text-[20px]"
           />
         </label>
-        {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-        <button
-          disabled={pending}
-          className="w-full rounded-full bg-forest-700 py-2.5 font-semibold text-white hover:bg-forest-800 disabled:opacity-60"
-        >
-          {pending ? "Please wait…" : mode === "in" ? "Sign in" : "Create account"}
-        </button>
+        {error && <p role="alert" className="border-l-4 border-wp-red bg-white px-3 py-2 text-[13px] shadow">{error}</p>}
+        <div className="flex items-center justify-between">
+          {mode === "in" ? (
+            <label className="flex items-center gap-1.5 text-[13px]"><input type="checkbox" name="remember" defaultChecked /> Remember Me</label>
+          ) : <span />}
+          <button disabled={pending} className="wp-btn wp-btn-primary !min-h-8 !px-3">
+            {pending ? "Please wait…" : mode === "in" ? "Log In" : "Register"}
+          </button>
+        </div>
       </form>
-      <button
-        onClick={() => setMode(mode === "in" ? "up" : "in")}
-        className="mt-4 text-sm text-forest-700 underline"
-      >
-        {mode === "in" ? "First time? Create the admin account" : "Have an account? Sign in"}
-      </button>
+      <div className="mt-5 w-full max-w-[320px] space-y-3 px-6 text-[13px]">
+        <button onClick={() => setMode(mode === "in" ? "up" : "in")} className="text-wp-muted hover:text-wp-blue">
+          {mode === "in" ? "First time here? Register the admin account" : "Already registered? Log in"}
+        </button>
+        <p><Link href="/" className="!text-wp-muted hover:!text-wp-blue">← Go to Campers Republic</Link></p>
+      </div>
     </div>
   );
 }
