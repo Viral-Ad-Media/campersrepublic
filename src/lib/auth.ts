@@ -12,6 +12,8 @@ const adminEmails = (process.env.ADMIN_EMAILS ?? "")
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
+  // Log-in must work on the production domain even if BETTER_AUTH_URL still names another host.
+  trustedOrigins: ["https://www.campersrepublic.com", "https://campersrepublic.com", "https://campersrepublic.vercel.app"],
   secret: process.env.BETTER_AUTH_SECRET,
   database: drizzleAdapter(db, {
     provider: "pg",
