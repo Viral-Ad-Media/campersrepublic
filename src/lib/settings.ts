@@ -35,5 +35,6 @@ export const getSettings = unstable_cache(
     }
   },
   ["site-settings"],
-  { tags: [SETTINGS_TAG], revalidate: 3600 },
+  // Saving settings in the admin refreshes SETTINGS_TAG straight away; the daily timer is a backstop.
+  { tags: [SETTINGS_TAG], revalidate: 86400 },
 );
