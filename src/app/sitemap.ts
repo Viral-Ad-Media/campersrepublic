@@ -3,7 +3,7 @@ import { SITE } from "@/lib/format";
 import { getCategories, loadPosts } from "@/lib/posts";
 
 // Regenerated at most once an hour instead of on every request.
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, categories] = await Promise.all([loadPosts(), getCategories()]);
