@@ -142,8 +142,7 @@ export function AdminChrome({
         </button>
         <Link href="/admin" className="flex items-center px-2 !text-[#f0f0f1] hover:bg-wp-sub" aria-label="Dashboard">
           <svg aria-hidden viewBox="0 0 32 32" className="h-5 w-5">
-            <path d="M16 4 3 27h26L16 4Z" fill="#a7aaad" />
-            <path d="M16 13 10 27h12l-6-14Z" fill="#d9772b" />
+            <rect width="32" height="32" rx="7" fill="#24422b" /><path d="M16 5.75 4.75 25.25h22.5L16 5.75Z" fill="#faf7f1" /><path d="M16 13.4 11 25.25h10l-5-11.85Z" fill="#d9772b" />
           </svg>
         </Link>
         <Link href="/" className="flex items-center gap-1.5 px-2 !text-[#f0f0f1] hover:bg-wp-sub hover:!text-wp-hover" target="_blank">

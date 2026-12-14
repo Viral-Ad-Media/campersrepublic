@@ -14,8 +14,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
         <Link href="/" className="flex items-center gap-2 font-serif text-xl font-bold text-forest-800">
           <svg aria-hidden viewBox="0 0 32 32" className="h-7 w-7">
-            <path d="M16 4 3 27h26L16 4Z" fill="#2f5638" />
-            <path d="M16 13 10 27h12l-6-14Z" fill="#d9772b" />
+            <rect width="32" height="32" rx="7" fill="#24422b" /><path d="M16 5.75 4.75 25.25h22.5L16 5.75Z" fill="#faf7f1" /><path d="M16 13.4 11 25.25h10l-5-11.85Z" fill="#d9772b" />
           </svg>
           Campers Republic
         </Link>

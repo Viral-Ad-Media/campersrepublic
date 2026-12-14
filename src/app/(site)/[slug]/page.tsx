@@ -54,6 +54,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: p.publishedAt?.toISOString(),
       modifiedTime: p.updatedAt.toISOString(),
     },
+    twitter: {
+      card: "summary_large_image",
+      title: p.seoTitle || p.title,
+      description: p.seoDescription || p.excerpt,
+      images: p.coverImage ? [{ url: p.coverImage, alt: p.coverAlt || p.title }] : undefined,
+    },
   };
 }
 
@@ -103,7 +109,7 @@ export default async function SlugPage({ params }: Props) {
     datePublished: p.publishedAt?.toISOString(),
     dateModified: p.updatedAt.toISOString(),
     keywords: p.tags.map((t) => t.name).join(", ") || undefined,
-    publisher: { "@type": "Organization", name: SITE.name },
+    publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: new URL("/icons/icon-512.png", SITE.url).toString() } },
     mainEntityOfPage: new URL(`/${p.slug}`, SITE.url).toString(),
   };
 
