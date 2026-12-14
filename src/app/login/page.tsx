@@ -32,8 +32,7 @@ export default function LoginPage() {
     <div className="wp-admin flex min-h-screen flex-col items-center px-4 pt-[8vh]">
       <Link href="/" className="flex flex-col items-center gap-2 !text-[#3c434a]" aria-label="Campers Republic home">
         <svg aria-hidden viewBox="0 0 32 32" className="h-20 w-20">
-          <path d="M16 4 3 27h26L16 4Z" fill="#2f5638" />
-          <path d="M16 13 10 27h12l-6-14Z" fill="#d9772b" />
+          <rect width="32" height="32" rx="7" fill="#24422b" /><path d="M16 5.75 4.75 25.25h22.5L16 5.75Z" fill="#faf7f1" /><path d="M16 13.4 11 25.25h10l-5-11.85Z" fill="#d9772b" />
         </svg>
       </Link>
       <h1 className="sr-only">{mode === "in" ? "Log in" : "Create the admin account"}</h1>
